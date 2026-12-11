@@ -416,8 +416,11 @@
       </p>
       <div class="admin-grid">
         <div>
-          <label style="font-size:11px;color:var(--text-muted);">Periodo a capturar / editar (ej. Dic 2026 o Dic 2025)</label>
-          <input id="admin-month" class="admin-input" type="text" value="Dic 2026" />
+          <label style="font-size:11px;color:var(--text-muted);">Periodo a capturar / editar (ej. Sep 2026, Dic 2025)</label>
+          <div style="display:flex;gap:6px;">
+            <input id="admin-month" class="admin-input" type="text" value="Dic 2026" placeholder="Nombre del corte" />
+            <select id="admin-month-select" class="month-select" onchange="onSelectAdminMonth(this.value)" title="Seleccionar periodo existente para editar"></select>
+          </div>
         </div>
         <div>
           <label style="font-size:11px;color:var(--text-muted);">Contraseña de acceso</label>
@@ -425,10 +428,13 @@
         </div>
       </div>
       <div id="admin-fields" style="max-height:320px;overflow-y:auto;margin-top:14px;border:1px solid var(--border);border-radius:10px;padding:10px;"></div>
-      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px;flex-wrap:wrap;">
-        <button class="btn-tab" onclick="applyAdminChanges(false)">Aplicar en vista previa</button>
-        <button class="btn-uair" onclick="exportDatosJson()">Descargar datos.json</button>
-        <button class="login-btn" style="width:auto;margin:0;padding:10px 16px;" onclick="applyAdminChanges(true)">Descargar index.html</button>
+      <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px;flex-wrap:wrap;">
+        <button class="btn-tab" onclick="sortMonthsChronologically()">Ordenar periodos cronológicamente</button>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button class="btn-tab" onclick="applyAdminChanges(false)">Aplicar en vista previa</button>
+          <button class="btn-uair" onclick="exportDatosJson()">Descargar datos.json</button>
+          <button class="login-btn" style="width:auto;margin:0;padding:10px 16px;" onclick="applyAdminChanges(true)">Descargar index.html</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1141,15 +1147,77 @@ function openKpiModal(id) {
 
 function openAdminModal() {
   document.getElementById("admin-pwd").value = APP_CONFIG.password;
+  const sel = document.getElementById("admin-month-select");
+  sel.innerHTML = '<option value="__new__">+ Nuevo corte</option>' +
+    APP_CONFIG.months.map((m, i) => `<option value="${i}">${m}</option>`).join("");
+
+  // Si el selector principal tiene un corte específico, precargamos ese para facilitar correcciones
+  const mainSel = document.getElementById("month-selector").value;
+  if (mainSel !== "latest" && APP_CONFIG.months[mainSel]) {
+    sel.value = mainSel;
+    document.getElementById("admin-month").value = APP_CONFIG.months[mainSel];
+    renderAdminFieldsForMonthName(APP_CONFIG.months[mainSel]);
+  } else {
+    sel.value = "__new__";
+    renderAdminFieldsForMonthName(document.getElementById("admin-month").value.trim());
+  }
+  document.getElementById("admin-modal").classList.remove("hidden");
+}
+
+function onSelectAdminMonth(val) {
+  const input = document.getElementById("admin-month");
+  if (val === "__new__") {
+    input.value = "";
+    input.focus();
+    renderAdminFieldsForMonthName("");
+    return;
+  }
+  const idx = parseInt(val, 10);
+  const mName = APP_CONFIG.months[idx] || "";
+  input.value = mName;
+  renderAdminFieldsForMonthName(mName);
+}
+
+function renderAdminFieldsForMonthName(mName) {
+  const mIdx = mName ? APP_CONFIG.months.indexOf(mName) : -1;
   document.getElementById("admin-fields").innerHTML = APP_CONFIG.kpis.map(k => {
-    const { val } = getLatestEntry(k, "latest");
+    const exactVal = mIdx !== -1 ? k.values[mIdx] : null;
+    const displayVal = (exactVal !== null && exactVal !== undefined) ? exactVal : "";
+    const hint = (mIdx === -1 && getLatestEntry(k, "latest").val !== null)
+      ? `Último: ${getLatestEntry(k, "latest").val}`
+      : "vacío = S/D";
     return `
       <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);">
         <span style="font-size:12px;">${k.name} (${k.unit})</span>
-        <input class="admin-input" style="width:110px;" data-kpi="${k.id}" type="text" placeholder="vacío = S/D" value="${val !== null ? val : ''}" />
+        <input class="admin-input" style="width:120px;" data-kpi="${k.id}" type="text" placeholder="${hint}" value="${displayVal}" />
       </div>`;
   }).join("");
-  document.getElementById("admin-modal").classList.remove("hidden");
+}
+
+function parseMonthSortKey(label) {
+  const monthMap = {
+    ene: 1, enero: 1, feb: 2, febrero: 2, mar: 3, marzo: 3,
+    abr: 4, abril: 4, may: 5, mayo: 5, jun: 6, junio: 6,
+    jul: 7, julio: 7, ago: 8, agosto: 8, sep: 9, set: 9, septiembre: 9,
+    oct: 10, octubre: 10, nov: 11, noviembre: 11, dic: 12, diciembre: 12
+  };
+  const parts = String(label).trim().toLowerCase().split(/\s+/);
+  const year = parseInt(parts.find(p => /^\d{4}$/.test(p)) || "9999", 10);
+  const mKey = parts.find(p => monthMap[p] !== undefined);
+  const monthNum = mKey ? monthMap[mKey] : 99;
+  return year * 100 + monthNum;
+}
+
+function sortMonthsChronologically() {
+  syncAdminFormToConfig();
+  const indexed = APP_CONFIG.months.map((m, idx) => ({ m, idx, key: parseMonthSortKey(m) }));
+  indexed.sort((a, b) => a.key - b.key || a.idx - b.idx);
+  APP_CONFIG.months = indexed.map(item => item.m);
+  APP_CONFIG.kpis.forEach(k => {
+    k.values = indexed.map(item => (item.idx < k.values.length ? k.values[item.idx] : null));
+  });
+  initDashboard();
+  openAdminModal();
 }
 
 function syncAdminFormToConfig() {
@@ -1166,7 +1234,8 @@ function syncAdminFormToConfig() {
     document.querySelectorAll("#admin-fields input").forEach(inp => {
       const k = APP_CONFIG.kpis.find(x => x.id === inp.dataset.kpi);
       const raw = inp.value.trim();
-      k.values[mIdx] = raw === "" ? null : parseFloat(raw);
+      const parsed = raw === "" ? null : parseFloat(raw);
+      k.values[mIdx] = Number.isNaN(parsed) ? null : parsed;
     });
   }
 }
