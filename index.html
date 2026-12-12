@@ -655,41 +655,8 @@ async function loadExternalDatosJson() {
 }
 
 function buildDynamicCommentary(kpi, entry) {
-  const { val, month, prev, prevMonth } = entry;
-  if (val === null || val === undefined) {
-    return {
-      risk: `No existe información registrada para el corte ${month} en ${kpi.name}.`,
-      action: `Cargar el dato correspondiente en datos.json o consultar el último corte disponible.`
-    };
-  }
-  const st = evalStatus(kpi, val);
-  const fVal = fmtVal(val, kpi.unit);
-  let deltaText = "";
-  if (prev !== null && prev !== undefined) {
-    const diff = val - prev;
-    const sign = diff > 0 ? "+" : "";
-    const diffFmt = kpi.unit === "$M" ? `${sign}$${Math.abs(diff)}M` : `${sign}${diff.toFixed(2)}`;
-    const dirWord = diff > 0 ? "incremento" : (diff < 0 ? "disminución" : "sin cambio");
-    deltaText = ` Presenta un ${dirWord} de ${diffFmt} respecto a ${prevMonth || "el corte previo"} (${fmtVal(prev, kpi.unit)}).`;
-  }
-
-  let levelText = "";
-  if (kpi.dir === "liq") {
-    levelText = st === "appetite"
-      ? ` Mantiene posición positiva (> $0M) dentro del apetito de liquidez.`
-      : ` Se ubica en o por debajo de $0M, requiriendo atención inmediata en liquidez.`;
-  } else if (kpi.dir === "max") {
-    if (st === "limit") levelText = ` Rebasó el límite máximo de ${fmtVal(kpi.limit, kpi.unit)} en +${(val - kpi.limit).toFixed(2)}.`;
-    else if (st === "tol") levelText = ` Se ubica en zona de tolerancia (entre ${fmtVal(kpi.appetite, kpi.unit)} y ${fmtVal(kpi.limit, kpi.unit)}).`;
-    else levelText = ` Cumple dentro del apetito autorizado (\u2264 ${fmtVal(kpi.appetite, kpi.unit)}).`;
-  } else {
-    if (st === "limit") levelText = ` Cayó por debajo del mínimo prudencial de ${fmtVal(kpi.limit, kpi.unit)} (${(val - kpi.limit).toFixed(2)}).`;
-    else if (st === "tol") levelText = ` Se ubica en zona de tolerancia (entre ${fmtVal(kpi.limit, kpi.unit)} y ${fmtVal(kpi.appetite, kpi.unit)}).`;
-    else levelText = ` Se mantiene por encima del apetito objetivo (\u2265 ${fmtVal(kpi.appetite, kpi.unit)}).`;
-  }
-
   return {
-    risk: `Corte ${month} · ${kpi.name}: ${fVal}.${deltaText}${levelText} ${kpi.risk || ""}`.trim(),
+    risk: kpi.risk || "Requiere seguimiento periódico en el Comité de Riesgos.",
     action: kpi.action || "Dar seguimiento en sesión del Comité de Riesgos."
   };
 }
@@ -1161,7 +1128,7 @@ function openKpiModal(id) {
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:14px;">${histCells}</div>
     <div class="detail-block"><h4>Fórmula Metodológica UAIR</h4><p class="num" style="font-size:12px;">${k.formula}</p></div>
-    <div class="detail-block"><h4>Implicación de Riesgo (Análisis Dinámico)</h4><p>${commentary.risk}</p></div>
+    <div class="detail-block"><h4>Implicación de Riesgo</h4><p>${commentary.risk}</p></div>
     <div class="detail-block"><h4>Plan de Acción y Mitigación</h4><p>${commentary.action}</p></div>
   `;
   document.getElementById("kpi-modal").classList.remove("hidden");
