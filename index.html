@@ -456,176 +456,176 @@ let APP_CONFIG = {
       appetite: 4, tolerance: 6, limit: 8,
       values: [22.60, 15.78, 15.55, 15.69, 16.11, 16.19, 15.31, 15.23, 15.11, 15.49, 16.56],
       formula: "Reservas preventivas de calificación de cartera / Cartera Total",
-      risk: "La pérdida potencial estimada conserva un nivel estructuralmente elevado y requiere vigilancia sobre calidad de cartera.",
-      action: "Recalibrar parámetros de severidad y PI por cosecha y tipo de garantía; intensificar recuperación y exigir mayores aforos."
+      risk: "La pérdida esperada se mantiene por encima del límite prudencial, reflejando presión en la calidad crediticia y necesidad de respaldo preventivo sólido.",
+      action: "Revisar PI y severidad por producto y cosecha, endurecer criterios de originación y exigir mayores garantías reales o líquidas."
     },
     {
       id: "imor", cat: "credit", name: "Índice de Morosidad (IMOR)", unit: "%", dir: "max",
       appetite: 4, tolerance: 6, limit: 8,
       values: [36.14, 18.23, 17.91, 18.15, 18.37, 18.47, 17.60, 17.51, 17.36, 20.26, 22.03],
       formula: "Cartera de Crédito Vencida / (Cartera Vigente + Cartera Vencida)",
-      risk: "El comportamiento de la cartera vencida exige seguimiento estrecho frente a los umbrales de tolerancia y límite.",
-      action: "Reforzar cobranza preventiva temprana (1-30 días), acelerar recuperación judicial/extrajudicial y depurar cartera irrecuperable."
+      risk: "El nivel de cartera vencida supera los umbrales de tolerancia y límite, presionando la generación de flujo y la calidad del portafolio.",
+      action: "Activar cobranza preventiva desde atrasos tempranos, acelerar procesos de recuperación y depurar créditos castigados o de baja recuperación."
     },
     {
       id: "cvn", cat: "credit", name: "Cartera Vencida Neta", unit: "%", dir: "max",
       appetite: 1.50, tolerance: 2.00, limit: 2.50,
       values: [28.78, 11.09, 10.78, 10.77, 10.58, 10.56, 9.55, 9.43, null, null, null],
       formula: "(Cartera Vencida - Estimaciones Preventivas) / Cartera Total",
-      risk: "Mide el remanente de cartera vencida no cubierto por estimaciones preventivas.",
-      action: "Alinear el ritmo de constitución de estimaciones preventivas con el perfil real de vencimiento del portafolio."
+      risk: "Persiste un remanente relevante de cartera vencida sin cubrir por reservas, lo que expone al balance ante un mayor deterioro.",
+      action: "Ajustar la constitución de estimaciones preventivas al comportamiento real de mora y priorizar la recuperación de cartera vencida."
     },
     {
       id: "icor", cat: "credit", name: "Índice de Cobertura", unit: "x", dir: "min",
       appetite: 1.50, tolerance: 1.25, limit: 1.00,
       values: [0.20, 0.39, 0.40, 0.41, 0.42, 0.43, 0.46, 0.46, null, null, null],
       formula: "Estimaciones Preventivas para Riesgos Crediticios / Cartera Vencida",
-      risk: "Evalúa el respaldo de reservas preventivas frente a la cartera vencida.",
-      action: "Ejecutar un programa escalonado de fortalecimiento de reservas priorizando créditos con mayor antigüedad en mora."
+      risk: "La cobertura de reservas frente a la cartera vencida permanece por debajo del límite mínimo, dejando margen descubierto ante eventos adversos.",
+      action: "Definir un calendario mensual de fortalecimiento de reservas enfocado en los créditos con mayor antigüedad de vencimiento."
     },
     {
       id: "calif_alta", cat: "credit", name: "Conc. Calif. Riesgo Alto", unit: "%", dir: "max",
       appetite: 10, tolerance: 20, limit: 30,
       values: [72.03, 35.03, 34.33, 33.60, 34.28, 34.45, 33.75, 33.57, 33.29, 34.19, 33.42],
       formula: "Capital concentrado en acreditados con calificación C-1, C-2, D y E / Cartera",
-      risk: "Concentración del portafolio en calificaciones crediticias de mayor riesgo.",
-      action: "Amortización acelerada de expedientes de riesgo alto y prohibición de renovaciones sin garantías líquidas adicionales."
+      risk: "Una proporción elevada de la cartera se concentra en calificaciones de riesgo alto, incrementando la probabilidad de quebrantos.",
+      action: "Exigir amortizaciones anticipadas o refuerzo de garantías en expedientes de riesgo alto y restringir renovaciones sin respaldo adicional."
     },
     {
       id: "conc_indiv", cat: "conc", name: "Conc. por Acreditado", unit: "%c", dir: "max",
       appetite: 30, tolerance: 35, limit: 40,
       values: [150, 154, 158, 157, 154, 154, 154, 154, 160, 162, 159],
       formula: "Exposición del acreditado con mayor capital entregado / Capital Contable",
-      risk: "Exposición individual frente al capital contable; un evento adverso en este acreditado impacta el patrimonio.",
-      action: "Documentar plan vinculante de convergencia gradual, reforzar garantías reales/líquidas y vetar ampliaciones."
+      risk: "La exposición en el mayor acreditado excede ampliamente el capital contable y el límite prudencial, generando alta vulnerabilidad ante un incumplimiento.",
+      action: "Ejecutar un plan formal de reducción gradual de exposición, reforzar garantías reales o líquidas y no autorizar incrementos de línea."
     },
     {
       id: "conc_top3", cat: "conc", name: "Conc. 3 Clientes Princ.", unit: "%c", dir: "max",
       appetite: 80, tolerance: 90, limit: 100,
       values: [195, 198, 201, 201, 198, 197, 197, 197, 205, 196, 192],
       formula: "Suma de exposición de los 3 mayores acreditados / Capital Contable",
-      risk: "Concentración conjunta de los tres mayores acreditados respecto al capital contable.",
-      action: "Formalizar convenios de amortización programada o sindicación de cartera y monitoreo individual mensual en Comité."
+      risk: "Los tres principales acreditados concentran casi el doble del capital contable, haciendo el patrimonio sensible al desempeño de pocos clientes.",
+      action: "Acordar esquemas de amortización programada o cesión/sindicación parcial y dar seguimiento mensual puntual en Comité de Riesgos."
     },
     {
       id: "conc_sector", cat: "conc", name: "Concentración por Sector", unit: "%", dir: "max",
       appetite: 30, tolerance: 40, limit: 50,
       values: [42.00, 64.84, 65.51, 66.59, 69.01, 69.50, 69.00, 68.64, 68.62, 65.10, 64.25],
       formula: "Capital concentrado en el sector económico predominante / Cartera Total",
-      risk: "Exposición sectorial de la cartera frente a ciclos económicos específicos.",
-      action: "Imponer techos de exposición sectorial en Comité de Crédito y orientar originación hacia sectores anticíclicos."
+      risk: "La alta concentración en un solo sector económico expone al portafolio a choques sectoriales, regulatorios o de ciclo.",
+      action: "Establecer límites máximos por sector en Comité de Crédito y dirigir la nueva colocación hacia sectores menos correlacionados."
     },
     {
       id: "min_aj", cat: "profit", name: "MIN Ajustado (anual.)", unit: "%", dir: "min",
       appetite: 10.0, tolerance: 8.0, limit: 6.0,
       values: [9.56, 7.14, 6.97, 7.40, 17.88, 7.54, 8.00, 8.55, null, null, null],
       formula: "Margen Financiero Ajustado por Riesgos Crediticios (anual.) / Activos Productivos",
-      risk: "Mide el margen neto tras estimaciones preventivas sobre los activos productivos.",
-      action: "Preservar disciplina en tasas activas y contener nuevas estimaciones preventivas para consolidarlo sobre 9%-10%."
+      risk: "El margen ajustado por riesgo crediticio se sostiene en zona de tolerancia, condicionado por el costo de reservas y la rotación de cartera.",
+      action: "Mantener precios disciplinados en colocación y contener el gasto por reservas para llevar el indicador de forma estable al apetito (≥ 10%)."
     },
     {
       id: "roa", cat: "profit", name: "ROA (anualizado)", unit: "%", dir: "min",
       appetite: 3.00, tolerance: 2.50, limit: 2.00,
       values: [-0.40, 0.27, 1.57, -1.87, 3.86, 1.83, -0.98, 0.08, null, null, null],
       formula: "Utilidad Neta Anualizada / Activo Total",
-      risk: "Rendimiento sobre activos totales sujeto a variaciones de margen, reservas y gastos operativos.",
-      action: "Estabilizar la utilidad mensual mediante disciplina presupuestal y reducción de activos improductivos."
+      risk: "El retorno sobre activos muestra volatilidad y niveles por debajo del límite mínimo, limitando la generación orgánica de capital.",
+      action: "Estabilizar el resultado neto mensual mediante control estricto de gastos, mejora en cobranza y mayor eficiencia en activos improductivos."
     },
     {
       id: "roe", cat: "profit", name: "ROE (anualizado)", unit: "%", dir: "min",
       appetite: 14.0, tolerance: 12.0, limit: 10.0,
       values: [-1.46, 1.01, 5.82, -6.87, 13.62, 6.29, -3.36, 0.28, null, null, null],
       formula: "Utilidad Neta Anualizada / Capital Contable",
-      risk: "Retorno sobre capital contable frente a los objetivos de rentabilidad del Consejo.",
-      action: "Elevar recurrencia de utilidad neta reactivando colocación rentable y controlando el costo de crédito."
+      risk: "La rentabilidad sobre capital contable se ubica por debajo del objetivo institucional debido a presiones en margen neto y reservas.",
+      action: "Impulsar la recurrencia de utilidades con colocación de buena calidad crediticia y seguimiento mensual a desviaciones de margen y gasto."
     },
     {
       id: "tasa_act", cat: "profit", name: "Tasa Activa (anual.)", unit: "%", dir: "min",
       appetite: 18.0, tolerance: 16.0, limit: 14.0,
       values: [20.31, 16.16, 17.37, 17.78, 29.24, 17.57, 18.36, 18.99, null, null, null],
       formula: "Ingresos por Intereses Anualizados / Activos Productivos",
-      risk: "Rendimiento financiero promedio cobrado o devengado por la cartera productiva.",
-      action: "Asegurar que el devengo contractual se traduzca en flujo cobrado, evitando suspensión por mora."
+      risk: "La tasa activa cumple con el apetito, pero su efectividad depende de que los intereses devengados se conviertan en cobranza efectiva.",
+      action: "Vigilar la cartera con atraso para evitar reversión o suspensión de ingresos por intereses y cuidar el rendimiento en nuevas operaciones."
     },
     {
       id: "tasa_pas", cat: "profit", name: "Tasa Pasiva (anual.)", unit: "%", dir: "max",
       appetite: 11.5, tolerance: 12.5, limit: 13.5,
       values: [9.81, 8.41, 9.68, 9.44, 9.66, 9.13, 9.38, 9.27, null, null, null],
       formula: "Gastos por Intereses Anualizados / Pasivos con Costo",
-      risk: "Costo promedio del fondeo frente a los techos de apetito y tolerancia.",
-      action: "Continuar diversificando líneas de fondeo y calzando plazos de vencimiento."
+      risk: "El costo de fondeo se mantiene dentro del apetito definido, aunque sigue sujeto a condiciones de mercado y renovación de líneas.",
+      action: "Diversificar fuentes de fondeo, negociar condiciones competitivas y alinear los plazos de pasivos con la maduración de la cartera."
     },
     {
       id: "spread", cat: "profit", name: "Spread de Tasas", unit: "%", dir: "min",
       appetite: 6.50, tolerance: 3.50, limit: 0.50,
       values: [10.50, 7.75, 7.69, 8.34, 19.59, 8.44, 8.98, 9.71, null, null, null],
       formula: "Tasa Activa Anualizada - Tasa Pasiva Anualizada",
-      risk: "Diferencial bruto entre rendimiento de cartera activa y costo de fondeo.",
-      action: "Proteger este diferencial comercial evitando su erosión por reservas crediticias y picos operativos."
+      risk: "El diferencial financiero bruto se ubica por encima del apetito, aportando colchón antes de reservas y gastos operativos.",
+      action: "Defender el margen financiero en nuevas originaciones y evitar que el deterioro crediticio o los gastos absorban el diferencial."
     },
     {
       id: "eficiencia", cat: "eff", name: "Índice de Eficiencia", unit: "%", dir: "max",
       appetite: 40, tolerance: 45, limit: 50,
       values: [38.70, 40.96, 36.28, 54.50, 49.43, 35.55, 50.22, 39.72, null, null, null],
       formula: "Gastos de Administración / (Ingresos Totales de Operación + Estimación Preventiva)",
-      risk: "Absorción de ingresos operativos por gastos administrativos en el periodo.",
-      action: "Implementar periodificación mensual de gastos administrativos para evitar desviaciones sobre 45%."
+      risk: "El índice de eficiencia presenta picos en ciertos cortes por estacionalidad de gastos o variaciones en ingresos operativos.",
+      action: "Aplicar devengo y control presupuestal mensual de gastos administrativos para sostener el indicador en apetito (≤ 40%)."
     },
     {
       id: "ef_op", cat: "eff", name: "Eficiencia Operativa", unit: "%", dir: "max",
       appetite: 4, tolerance: 6, limit: 8,
       values: [4.71, 4.83, 5.22, 6.71, 11.72, 4.95, 6.24, 4.95, null, null, null],
       formula: "Gastos de Administración Anualizados / Activo Total",
-      risk: "Peso del gasto administrativo anualizado sobre el activo total.",
-      action: "Estandarizar devengos mensuales de honorarios y gastos generales para converger hacia el apetito de 4%."
+      risk: "El peso del gasto operativo sobre el activo total se mantiene en zona de tolerancia, reduciendo margen de maniobra ante ingresos moderados.",
+      action: "Controlar gastos fijos y honorarios, evitar concentraciones de gasto en un solo mes y acercar el indicador al apetito (≤ 4%)."
     },
     {
       id: "icap", cat: "solv", name: "Índice de Capitalización", unit: "%", dir: "min",
       appetite: 14, tolerance: 12, limit: 10,
       values: [36.66, 35.16, 35.02, 35.72, 37.80, 38.23, 38.55, 38.37, null, null, null],
       formula: "Capital Neto / Activos Sujetos a Riesgos Crediticios",
-      risk: "Respaldo patrimonial frente a los activos ponderados por riesgo.",
-      action: "Mantener política de retención patrimonial mientras se ejecutan los planes de desconcentración y reservas."
+      risk: "El nivel de capitalización es sólido frente al umbral mínimo y de apetito, brindando respaldo patrimonial durante el saneamiento de cartera.",
+      action: "Sostener una política prudente de retención de capital y dar seguimiento continuo a cualquier ajuste por reservas o mora."
     },
     {
       id: "apalanc", cat: "solv", name: "Razón Apalancamiento", unit: "x", dir: "max",
       appetite: 2.69, tolerance: 2.76, limit: 2.70,
       values: [2.67, 2.52, 2.45, 2.43, 2.47, 2.45, 2.43, 2.47, null, null, null],
       formula: "Pasivo Total / Capital Contable",
-      risk: "Relación entre pasivo total y capital contable.",
-      action: "Conservar el apalancamiento debajo de 2.50x mientras se corrige la calidad de activos."
+      risk: "El apalancamiento se mantiene contenido dentro de los parámetros establecidos, sin presiones excesivas de deuda frente al capital.",
+      action: "Mantener el endeudamiento acotado y alineado con la calidad crediticia y liquidez de la institución."
     },
     {
       id: "r_cred", cat: "solv", name: "Riesgo de Crédito (Cap.)", unit: "%c", dir: "max",
       appetite: 48, tolerance: 64, limit: 80,
       values: [22.11, 24.50, 22.84, 22.41, 22.16, 22.04, 22.10, 20.94, null, null, null],
       formula: "Requerimiento de Capital por Riesgo de Crédito (8% APR) / Capital Contable",
-      risk: "Consumo de capital contable por riesgo crediticio.",
-      action: "Verificar periódicamente que las ponderaciones de riesgo capturen los repuntes recientes de mora."
+      risk: "El consumo de capital por riesgo de crédito está dentro del apetito, pero requiere vigilar que las ponderaciones reflejen el deterioro real.",
+      action: "Revisar periódicamente la clasificación y ponderación de riesgo de la cartera para asegurar una medición oportuna del consumo de capital."
     },
     {
       id: "r_merc", cat: "solv", name: "Riesgo de Mercado (Cap.)", unit: "%c", dir: "max",
       appetite: 6, tolerance: 8, limit: 10,
       values: [2.12, null, 2.83, null, 3.52, null, null, null, null, null, null],
       formula: "Requerimiento de Capital por Riesgo de Mercado / Capital Contable",
-      risk: "Consumo de capital por sensibilidad a tasas o variables de mercado.",
-      action: "Estandarizar medición mensual continua para eliminar meses sin corte en el tablero."
+      risk: "El requerimiento por riesgo de mercado es bajo, pero la falta de cortes mensuales continuos limita el seguimiento oportuno.",
+      action: "Generar y registrar el cálculo de riesgo de mercado en cada cierre mensual para mantener la serie completa."
     },
     {
       id: "r_op", cat: "solv", name: "Riesgo Operacional (Cap.)", unit: "%c", dir: "max",
       appetite: 6, tolerance: 8, limit: 10,
       values: [3.94, 3.94, 3.92, 3.94, 3.90, 3.88, 3.89, 3.89, null, null, null],
       formula: "Requerimiento por Riesgo Operacional (15% margen financiero) / Capital Contable",
-      risk: "Consumo de capital asociado a procesos, sistemas o eventos operativos.",
-      action: "Mantener bitácoras de incidentes operativos y controles internos preventivos."
+      risk: "El consumo de capital por riesgo operacional se mantiene en apetito, sujeto a la continuidad de procesos y controles internos.",
+      action: "Fortalecer controles operativos, mantener el registro de incidencias y prevenir fallas en procesos críticos o sistemas."
     },
     {
       id: "liq", cat: "solv", name: "Brechas de Liquidez", unit: "$M", dir: "liq",
       appetite: 0, tolerance: 0, limit: 0,
       values: [18, null, 22, null, 33, null, null, null, null, null, null],
       formula: "Flujo de ingresos por cartera de crédito - Egresos por fondeo",
-      risk: "Diferencia proyectada entre entradas de flujo por cartera y salidas por fondeo.",
-      action: "Incorporar cálculo mensual sistemático por bandas de vencimiento ponderando cobranza real."
+      risk: "Las brechas registradas son positivas en los cortes reportados, pero la falta de periodicidad mensual continua reduce visibilidad de flujo.",
+      action: "Elaborar mensualmente el reporte de brechas de liquidez por plazos considerando cobranza efectiva y vencimientos de fondeo."
     }
   ]
 };
@@ -655,8 +655,42 @@ async function loadExternalDatosJson() {
 }
 
 function buildDynamicCommentary(kpi, entry) {
+  const { val, month, prev, prevMonth } = entry;
+  if (val === null || val === undefined) {
+    return {
+      risk: `No se cuenta con dato registrado para ${kpi.name} en el corte ${month}. ${kpi.risk || ""}`.trim(),
+      action: kpi.action || "Capturar el cierre correspondiente en datos.json para dar seguimiento."
+    };
+  }
+
+  const st = evalStatus(kpi, val);
+  const fVal = fmtVal(val, kpi.unit);
+  let deltaSentence = "";
+  if (prev !== null && prev !== undefined) {
+    const diff = val - prev;
+    const sign = diff > 0 ? "+" : "";
+    const diffTxt = kpi.unit === "$M" ? `${sign}$${Math.abs(diff)}M` : `${sign}${diff.toFixed(2)}`;
+    const trendTxt = diff > 0 ? "subió" : (diff < 0 ? "bajó" : "se mantuvo sin cambio");
+    deltaSentence = ` En el corte ${month}, el indicador ${trendTxt} ${diffTxt} frente a ${prevMonth || "el corte previo"} (${fmtVal(prev, kpi.unit)}).`;
+  }
+
+  let thresholdSentence = "";
+  if (kpi.dir === "liq") {
+    thresholdSentence = st === "appetite"
+      ? ` Se ubica en ${fVal}, dentro del apetito positivo (> $0M).`
+      : ` Se ubica en ${fVal}, fuera del apetito de liquidez (> $0M).`;
+  } else if (kpi.dir === "max") {
+    if (st === "limit") thresholdSentence = ` Supera el límite máximo de ${fmtVal(kpi.limit, kpi.unit)} en +${(val - kpi.limit).toFixed(2)}.`;
+    else if (st === "tol") thresholdSentence = ` Se encuentra en zona de tolerancia (entre ${fmtVal(kpi.appetite, kpi.unit)} y ${fmtVal(kpi.limit, kpi.unit)}).`;
+    else thresholdSentence = ` Opera dentro del apetito autorizado (≤ ${fmtVal(kpi.appetite, kpi.unit)}).`;
+  } else {
+    if (st === "limit") thresholdSentence = ` Se ubica por debajo del límite mínimo de ${fmtVal(kpi.limit, kpi.unit)} (${(val - kpi.limit).toFixed(2)}).`;
+    else if (st === "tol") thresholdSentence = ` Se encuentra en zona de tolerancia (entre ${fmtVal(kpi.limit, kpi.unit)} y ${fmtVal(kpi.appetite, kpi.unit)}).`;
+    else thresholdSentence = ` Se mantiene por encima del apetito objetivo (≥ ${fmtVal(kpi.appetite, kpi.unit)}).`;
+  }
+
   return {
-    risk: kpi.risk || "Requiere seguimiento periódico en el Comité de Riesgos.",
+    risk: `${kpi.risk || ""} (Corte ${month}: ${fVal}.${deltaSentence}${thresholdSentence})`.trim(),
     action: kpi.action || "Dar seguimiento en sesión del Comité de Riesgos."
   };
 }
@@ -814,12 +848,15 @@ function renderGlobalStatus(selMonth) {
   const eTop3 = getLatestEntry(APP_CONFIG.kpis.find(k => k.id === "conc_top3"), selMonth);
   const eInd = getLatestEntry(APP_CONFIG.kpis.find(k => k.id === "conc_indiv"), selMonth);
   const eImor = getLatestEntry(APP_CONFIG.kpis.find(k => k.id === "imor"), selMonth);
+  const corteLabel = selMonth === "latest"
+    ? eImor.month
+    : (APP_CONFIG.months[parseInt(selMonth, 10)] || eImor.month);
 
   document.getElementById("executive-summary-box").innerHTML =
-    `<strong style="color:#fff;">Lectura ejecutiva (${eImor.month}):</strong> ` +
-    `${counts.limit} indicadores fuera de límite, ${counts.tol} en tolerancia y ${counts.appetite} en apetito. ` +
-    `Destacan <span class="num" style="color:var(--neon-green);">ICAP ${fmtVal(eIcap.val, "%")}</span> y ` +
-    `<span class="num" style="color:var(--neon-green);">Spread ${fmtVal(eSpr.val, "%")}</span> frente a ` +
+    `<strong style="color:#fff;">Lectura ejecutiva (${corteLabel}):</strong> ` +
+    `De los indicadores evaluados, ${counts.limit} están fuera de límite, ${counts.tol} en tolerancia y ${counts.appetite} en apetito. ` +
+    `Destacan por su fortaleza <span class="num" style="color:var(--neon-green);">ICAP ${fmtVal(eIcap.val, "%")}</span> y ` +
+    `<span class="num" style="color:var(--neon-green);">Spread ${fmtVal(eSpr.val, "%")}</span>, mientras requieren atención prioritaria ` +
     `<span class="num" style="color:var(--neon-red);">Conc. ${fmtVal(eTop3.val, "%c")} / ${fmtVal(eInd.val, "%c")}</span> e ` +
     `<span class="num" style="color:var(--neon-red);">IMOR ${fmtVal(eImor.val, "%")}</span>.`;
 }
